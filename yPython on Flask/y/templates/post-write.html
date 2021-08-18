@@ -1,0 +1,24 @@
+<!--https://getboostrap.com/docs/4.1/content/tables/-->
+<!--https://blogger.pe.kr/898-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" type="text/css" href="/static/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container-fluid">
+        <h3>포스트 작성하기</h3>
+        <form name="frm_pw" method="POST" action="post_write">
+            <div class="form-group">
+                <label for="title">제목</label>
+                <input type="text" name="subject" class="from-control" placeholder="제목을 입력하세요">
+            </div>
+            <div class="form-group">
+                <label for="title">내용</label>
+                <textarea name="contents" class="form-control" placeholder="밝은 내용을 입력하세요"></textarea>
+            </div>
+            <input type="submit" class="btn btn-default">
+        </form>
+    </div>
+</body>
+</html>
