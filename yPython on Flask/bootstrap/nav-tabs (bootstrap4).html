@@ -47,6 +47,10 @@
     </div>
 </div>
 <script>
+    var selectedTab = localStorage.getItem('selectedTab');
+    if (selectedTab != null) {
+        $('a[data-toggle="tab"][href="' + selectedTab + '"]').tab('show');
+    }
     $('a[data-toggle="tab"]').on('show.bs.tab', function (e) {
         $this = $(e.target);
         tab_id = $this.attr("href");
@@ -57,6 +61,7 @@
         console.log('event.relatedTarget=', e.relatedTarget);  // previous active tab
         $this.data("count", count);
         $(tab_id.toLowerCase() + '_count').text(String(count));
+        localStorage.setItem('selectedTab', tab_id);
     })
 </script>
 
