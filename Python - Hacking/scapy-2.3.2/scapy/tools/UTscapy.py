@@ -153,7 +153,7 @@ class UnitTest(TestClass):
         self.name = name
         self.test = ""
         self.comments = ""
-        self.result = ""
+        self.result_space = ""
         self.res = True  # must be True at init to have a different truth value than None
         self.output = ""
         self.num = -1
