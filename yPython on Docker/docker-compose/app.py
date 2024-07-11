@@ -32,7 +32,7 @@ if False:
     redis_uri = f"redis://{redis_host}:{redis_port}"
 else:
     redis_uri = os.getenv('REDIS_URI', 'redis://localhost:6379')
-    redis_client = redis.from_url(redis_uri, db=0)
+    redis_client = redis.from_url(redis_uri, db=0, socket_connect_timeout=5)
 parsed_url = urlparse(redis_uri)
 redis_host = parsed_url.hostname
 redis_port = parsed_url.port
@@ -42,7 +42,7 @@ try:
         print(f"Redis: Server Running !! {response=}")
     else:
         print(f"Redis: Failed to connect to the server {redis_host, redis_port}")
-except redis.ConnectionError:
+except (redis.ConnectionError, redis.TimeoutError):
     raise ConnectionError(f"Redis: Could not connect to the server {redis_host, redis_port}")
 
 
