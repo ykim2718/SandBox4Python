@@ -7,6 +7,7 @@ from typing import Any
 import operator
 import heapq as hq
 
+
 class DynamicAscendingPriority:
     """ y, 2024.11.22 - 23 """
 
