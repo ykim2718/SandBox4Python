@@ -1,5 +1,5 @@
 # YOLO Datasets for Training
-Version 2 | Created: 2026-12-10 | Updated: 2026-12-10 14:59 CST
+Version 3 | Created: 2026-12-10 | Updated: 2026-12-10 15:02 CST
 
 YOLO 교육용 공개 Dataset을 **이미지 수, 다운로드 용량, 클래스 수, 지원 기능**을 포함하여 재정리했습니다. PCB는 제외했습니다.
 
@@ -71,16 +71,18 @@ Fig 2. Download size of medium and large datasets
     - 2,806장 / 2 GB / 16 Classes
     - 회전 객체 검출, 미세 객체 검출, 고해상도 이미지 처리, 방향 추정.
 3. **GC10-DET**
+    <br><img src="yolo-datasets-ko_fig/gc10-det.png" width="204" alt="Fig 5"><br>
+    Fig 5. GC10-DET sample image
     - 2,294장 / 314 MB / 10 Classes
     - 산업용 결함 검출, 결함 유형 분류, Class Imbalance 처리.
 4. **Severstal**
-    <br><img src="yolo-datasets-ko_fig/severstal.png" width="204" alt="Fig 5"><br>
-    Fig 5. Severstal sample image
+    <br><img src="yolo-datasets-ko_fig/severstal.png" width="204" alt="Fig 6"><br>
+    Fig 6. Severstal sample image
     - 약 18,000장 / 1.7 GB / 4 Classes
     - 불규칙 결함 검출, 결함 영역 추출, 결함 면적 정량화.
 5. **VisDrone**
-    <br><img src="yolo-datasets-ko_fig/visdrone.png" width="204" alt="Fig 6"><br>
-    Fig 6. VisDrone sample image
+    <br><img src="yolo-datasets-ko_fig/visdrone.png" width="204" alt="Fig 7"><br>
+    Fig 7. VisDrone sample image
     - 8,629장 / 2 GB / 10 Classes
     - 밀집 객체 검출, 미세 객체 검출, Occlusion 처리, 동영상 데이터로 Tracking 확장.
 
