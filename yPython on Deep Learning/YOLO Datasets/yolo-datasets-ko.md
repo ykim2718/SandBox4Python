@@ -1,11 +1,33 @@
 # YOLO Datasets for Training
-Version 7 | Created: 2026-12-10 | Updated: 2026-12-10 16:04 CST
+Version 8 | Created: 2026-12-10 | Updated: 2026-12-10 16:06 CST
+
+- [1. YOLO Tasks](#1-yolo-tasks)
+- [2. Public Dataset Comparison](#2-public-dataset-comparison)
+- [3. Dataset Size Comparison](#3-dataset-size-comparison)
+- [4. Recommended Datasets for Training](#4-recommended-datasets-for-training)
+- [5. Recommended Course Composition](#5-recommended-course-composition)
 
 YOLO 교육용 공개 Dataset을 **이미지 수, 다운로드 용량, 클래스 수, 지원 기능**을 포함하여 재정리했습니다. PCB는 제외했습니다.
 
 다운로드 용량은 데이터셋 버전, 압축 형식 및 train/validation/test 포함 범위에 따라 달라질 수 있습니다.
 
-## 1. Public Dataset Comparison
+## 1. YOLO Tasks
+
+Ultralytics YOLO26은 이미지 task 일곱 가지를 지원하고, Tracking과 Counting으로 그 결과를 동영상에 적용합니다.
+
+- Detection (Object Detection)은 이미지나 동영상 frame에서 객체의 위치를 bounding box로 찾고 객체의 class를 정합니다.
+- Instance Segmentation은 검출한 객체마다 pixel 단위의 mask를 만듭니다.
+- Semantic Segmentation은 이미지의 모든 pixel에 class label을 지정하며, 같은 class의 객체끼리는 구분하지 않습니다.
+- Classification은 이미지 전체를 내용에 따라 하나의 class로 분류합니다.
+- Pose (Pose Estimation)는 사람의 관절 같은 keypoint의 위치를 찾습니다.
+- OBB (Oriented Object Detection)는 bounding box에 회전 각도를 더해 기울어진 객체의 위치를 찾습니다.
+- Depth Estimation은 RGB 이미지 한 장에서 pixel마다 거리를 m 단위로 예측합니다.
+- Tracking은 track mode에서 동영상 frame마다 검출한 객체를 이어 같은 객체로 추적합니다.
+- Counting은 ObjectCounter solution이 선이나 다각형 영역을 지나는 추적 객체를 IN과 OUT으로 셉니다.
+
+출처: [Ultralytics Tasks](https://docs.ultralytics.com/tasks/), [Track Mode](https://docs.ultralytics.com/modes/track/), [Object Counting](https://docs.ultralytics.com/guides/object-counting/).
+
+## 2. Public Dataset Comparison
 
 Table 1. Public datasets for YOLO training
 
@@ -26,7 +48,7 @@ Table 1. Public datasets for YOLO training
 
 \* NEU-DET의 용량은 1,732장으로 재구성된 버전 기준이며, GC10-DET는 정제된 공개 버전 기준입니다. COCO는 Train/Validation 기준입니다. VisDrone의 동영상 Tracking 데이터는 별도입니다.
 
-## 2. Dataset Size Comparison
+## 3. Dataset Size Comparison
 
 1 GB 미만인 소규모 Dataset의 용량은 아래 Fig 1입니다.
 
@@ -56,7 +78,7 @@ COCO 2017     ########################################   20.3 GB
 
 Fig 2. Download size of medium and large datasets
 
-## 3. Recommended Datasets for Training
+## 4. Recommended Datasets for Training
 
 데이터 용량, 산업적 활용성, YOLO 기능의 다양성을 종합적으로 고려한 자체 추천 순위입니다.
 
@@ -70,7 +92,7 @@ Table 2. Recommended datasets for training
 | 4     | <img src="yolo-datasets-ko_fig/severstal.png" width="204" alt="Severstal">       | Severstal    | 약 18,000 | 1.7 GB | 4       | Defect Segmentation               |
 | 5     | <img src="yolo-datasets-ko_fig/visdrone.png" width="204" alt="VisDrone">         | VisDrone     | 8,629     | 2 GB   | 10      | Detection, Small Object Detection |
 
-## 4. Recommended Course Composition
+## 5. Recommended Course Composition
 
 Table 3. Datasets by course stage
 
