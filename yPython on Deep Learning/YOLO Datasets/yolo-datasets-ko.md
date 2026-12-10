@@ -1,0 +1,94 @@
+# YOLO Datasets for Training
+Version 0 | Created: 2026-12-10 | Updated: 2026-12-10 14:31 CST
+
+YOLO 교육용 공개 Dataset을 **이미지 수, 다운로드 용량, 클래스 수, 지원 기능**을 포함하여 재정리했습니다. PCB는 제외했습니다.
+
+다운로드 용량은 데이터셋 버전, 압축 형식 및 train/validation/test 포함 범위에 따라 달라질 수 있습니다.
+
+## 1. Public Dataset Comparison
+
+Table 1. Public datasets for YOLO training
+
+| Dataset                                                                                         | Target           | Images     | Size       | Classes | YOLO Tasks                          |
+| :---------------------------------------------------------------------------------------------: | :--------------: | :--------: | :--------: | :-----: | :---------------------------------: |
+| [NEU-DET](http://faculty.neu.edu.cn/songkechen/zh_CN/zdylm/263270/list/index.htm)               | 철강 표면 결함   | 1,800      | 약 23 MB\* | 6       | Detection                           |
+| [Crack-seg](https://docs.ultralytics.com/datasets/segment/crack-seg/)                           | 구조물 균열      | 4,029      | 91.6 MB    | 1       | Segmentation                        |
+| [Package-seg](https://docs.ultralytics.com/datasets/segment/package-seg/)                       | 물류 포장 상자   | 2,197      | 109 MB     | 1       | Segmentation, Counting              |
+| [Carparts-seg](https://docs.ultralytics.com/datasets/segment/carparts-seg/)                     | 자동차 부품      | 3,833      | 142 MB     | 22      | Detection, Segmentation             |
+| [GC10-DET](https://github.com/lvxiaoming2019/GC10-DET-Metallic-Surface-Defect-Datasets)         | 금속 표면 결함   | 2,294\*    | 314 MB\*   | 10      | Detection                           |
+| [Severstal](https://www.kaggle.com/c/severstal-steel-defect-detection)                          | 철강 표면 결함   | 약 18,000  | 1.7 GB     | 4       | Defect Segmentation                 |
+| [DOTA v1.5](https://docs.ultralytics.com/datasets/obb/dota-v2/)                                 | 항공·위성 이미지 | 2,806      | 약 2 GB    | 16      | OBB, Small Object Detection         |
+| [VisDrone](https://docs.ultralytics.com/datasets/detect/visdrone/)                              | 드론 촬영 이미지 | 8,629      | 약 2 GB    | 10      | Detection, Small Object Detection   |
+| [SKU-110K](https://docs.ultralytics.com/datasets/detect/sku-110k/)                              | 매장 진열 상품   | 11,743     | 13.6 GB    | 1       | Dense Object Detection, Counting    |
+| [COCO 2017](https://docs.ultralytics.com/datasets/detect/coco/)                                 | 일반 사물        | 123,287    | 20.3 GB    | 80      | Detection, Segmentation, Pose       |
+
+출처: Ultralytics 공식 Dataset 문서, Kaggle 및 공개 연구 데이터 저장소.
+
+\* NEU-DET의 용량은 1,732장으로 재구성된 버전 기준이며, GC10-DET는 정제된 공개 버전 기준입니다. COCO는 Train/Validation 기준입니다. VisDrone의 동영상 Tracking 데이터는 별도입니다.
+
+## 2. Dataset Size Comparison
+
+1 GB 미만인 소규모 Dataset의 용량은 아래 Fig 1입니다.
+
+```text
+Small datasets (under 1 GB)
+
+NEU-DET       ###                                         23 MB
+Crack-seg     ############                              91.6 MB
+Package-seg   ##############                             109 MB
+Carparts-seg  ##################                         142 MB
+GC10-DET      ########################################   314 MB
+```
+
+Fig 1. Download size of small datasets
+
+1 GB 이상인 중·대규모 Dataset의 용량은 아래 Fig 2입니다.
+
+```text
+Medium and large datasets (1 GB or more)
+
+Severstal     ###                                         1.7 GB
+DOTA v1.5     ####                                          2 GB
+VisDrone      ####                                          2 GB
+SKU-110K      ###########################                13.6 GB
+COCO 2017     ########################################   20.3 GB
+```
+
+Fig 2. Download size of medium and large datasets
+
+## 3. Recommended Datasets for Training
+
+데이터 용량, 산업적 활용성, YOLO 기능의 다양성을 종합적으로 고려한 자체 추천 순위입니다.
+
+1. **Carparts-seg**
+    - 3,833장 / 142 MB / 22 Classes
+    - 다중 클래스 검출, Segmentation, 부품 분류, 형상 및 면적 측정.
+2. **DOTA v1.5**
+    - 2,806장 / 2 GB / 16 Classes
+    - 회전 객체 검출, 미세 객체 검출, 고해상도 이미지 처리, 방향 추정.
+3. **GC10-DET**
+    - 2,294장 / 314 MB / 10 Classes
+    - 산업용 결함 검출, 결함 유형 분류, Class Imbalance 처리.
+4. **Severstal**
+    - 약 18,000장 / 1.7 GB / 4 Classes
+    - 불규칙 결함 검출, 결함 영역 추출, 결함 면적 정량화.
+5. **VisDrone**
+    - 8,629장 / 2 GB / 10 Classes
+    - 밀집 객체 검출, 미세 객체 검출, Occlusion 처리, 동영상 데이터로 Tracking 확장.
+
+## 4. Recommended Course Composition
+
+Table 2. Datasets by course stage
+
+| Stage              | Dataset         | Size          | Content                                 |
+| :----------------: | :-------------: | :-----------: | :-------------------------------------: |
+| Basic              | Carparts-seg    | 142 MB        | Classification, Detection, Segmentation |
+| Industrial         | GC10-DET        | 314 MB        | Defect Detection                        |
+| Advanced           | DOTA v1.5       | 2 GB          | OBB, Small Object Detection             |
+| Real-time          | VisDrone        | 2 GB          | Dense Detection, Counting               |
+| Quality Inspection | Severstal       | 1.7 GB        | Defect Segmentation, Quantification     |
+| **합계**           | **5개 Dataset** | **약 6.2 GB** |                                         |
+
+Classification, 일부 Detection 및 OBB 실습에는 라벨 변환이 필요합니다. Pose Estimation과 Tracking까지 교육하려면 별도의 데이터가 추가되어야 합니다.
+
+**하나만 선정한다면 Carparts-seg를 추천합니다.** 142 MB라는 작은 용량에도 22개 클래스가 존재하고, 다양한 형상과 크기의 부품을 대상으로 여러 YOLO 기능을 실습할 수 있기 때문입니다.
