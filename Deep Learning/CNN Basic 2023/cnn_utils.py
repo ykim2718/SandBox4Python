@@ -1,10 +1,10 @@
-"""Shared helpers for the CNN Basic notebooks.
+"""Shared helpers for the CNN Basic 2023 notebooks.
 
 Loads the Keras image datasets in the layout the notebooks expect, draws training curves,
 and draws a grid of 2-D maps (filters or feature maps).
 """
 __author__ = 'yRocket'
-__version__ = "0.0.0+20261209"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.0.1+20261210"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 from typing import Final, Literal, TypeAlias, get_args
 
