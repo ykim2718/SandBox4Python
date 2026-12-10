@@ -1,4 +1,11 @@
-﻿"""YOLO 기능별 교육 슬라이드 (yStudy 포맷) — Carparts-seg. 결과는 data/runs_cp/summary.json + data/figs_cp/*.png."""
+﻿"""YOLO 기능별 교육 슬라이드 (yStudy 포맷) — Carparts-seg. 결과는 data/runs_cp/summary.json + data/figs_cp/*.png.
+
+Changelog:
+    0.1.0: add a verification slide for the 10 tasks before the Summary slide.
+"""
+__author__ = 'yRocket'
+__version__ = "0.1.0+20261210"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+
 import json
 import sys
 from pathlib import Path
@@ -225,9 +232,35 @@ d.bullets(s, [("측정", ["area_px = Σ mask(retina_masks=True, 원본 해상도
                           "반도체: SEM/광학 pixel size 고정 → CD·void·particle 면적 직접 환산"])],
           x=0.6, y=4.65, w=9.7, size1=14, size2=12, gap=False)
 
-# 12 Summary -----------------------------------------------------------------
-s = d.content("Summary: 10 Tasks on One Dataset")
+# 12 Verification ------------------------------------------------------------
 smk = list(M["small"].values())
+s = d.content("Verification: 10 Tasks", subtitle="기능별 검증 데이터 · 방법 · test 결과 · 한계")
+rows = [["1 Classification", f"test crop {c['n_test']:,}개", "top1 / top5", f"{f3(c['top1'])} / {f3(c['top5'])}",
+         f"오류 {c['err']} 중 L/R 교환 {c['lr_swap']}"],
+        ["2 Object Detection", "test 276장", "Box mAP50 / 50-95", f"{f3(dt['mAP50'])} / {f3(dt['mAP50_95'])}",
+         "8 epoch · 수렴 전"],
+        ["3 Instance Seg", "test 276장", "Mask mAP50 / 50-95", f"{f3(sg['mAP50'])} / {f3(sg['mAP50_95'])}",
+         "light · door AP50 < 0.15"],
+        ["4 Pose Estimation", "test 파생 keypoint", "OKS mAP50 / 50-95", f"{f3(p['pose_mAP50'])} / {f3(p['pose_mAP50_95'])}",
+         "keypoint 라벨이 파생"],
+        ["5 OBB", "test minAreaRect", "mAP50 / 50-95", f"{f3(o['mAP50'])} / {f3(o['mAP50_95'])}",
+         "{{예산 부족 · domain 차이}}"],
+        ["6 Tracking", f"합성 영상 {tk['frames']} frame", "unique ID vs GT", f"{tk['ids']} / {tk['gt']}",
+         "ID switch · 합성 영상"],
+        ["7 Counting", "test 276장 · 합성 영상", "wheel MAE / exact", f"{f3(cn['wheel_MAE'])} / {pct(cn['wheel_exact'])}",
+         f"line crossing {tk['crossed']} / {tk['gt']}"],
+        ["8 Small Object", "test · COCO size", "AP50 small full → SAHI",
+         f"{f3(smk[0]['mAP50 small'])} → {f3(smk[1]['mAP50 small'])}", "{{SAHI가 하락}}"],
+        ["9 Defect Detection", "합성 scratch test", "mAP50 / P / R", f"{f3(df['mAP50'])} / {f3(df['P'])} / {f3(df['R'])}",
+         "{{합성 분포 ≠ 실결함}}"],
+        ["10 Area (pixel)", f"매칭 mask {a['n']:,}개", "median |rel err|", pct(a["med_abs_rel"]),
+         f"p90 {pct(a['p90_abs_rel'])} · small↑"]]
+table(d, s, 0.55, 1.3, [1.95, 2.0, 2.05, 1.7, 2.05], ["기능", "검증 데이터", "방법 · 지표", "Test", "한계"], rows,
+      size=10.5, rh=0.4)
+d.footnote(s, "모든 값은 data/runs_cp/summary.json · 학습은 CPU 8 epoch subset → 절대 수치보다 기능 간 비교용", y=6.6, size=10)
+
+# 13 Summary -----------------------------------------------------------------
+s = d.content("Summary: 10 Tasks on One Dataset")
 rows = [["1 Classification", "top1 / top5", f"{f3(c['top1'])} / {f3(c['top5'])}"],
         ["2 Object Detection", "Box mAP50 / 50-95", f"{f3(dt['mAP50'])} / {f3(dt['mAP50_95'])}"],
         ["3 Instance Segmentation", "Mask mAP50 / 50-95", f"{f3(sg['mAP50'])} / {f3(sg['mAP50_95'])}"],
