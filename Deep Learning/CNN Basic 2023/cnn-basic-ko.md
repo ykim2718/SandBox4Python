@@ -1,5 +1,5 @@
-# CNN Basic
-Version 0 | Created: 2026-12-09 | Updated: 2026-12-09 23:40 CST
+# CNN Basic 2023
+Version 1 | Created: 2026-12-09 | Updated: 2026-12-10 05:23 CST
 
 ## 1. Purpose
 
