@@ -1,0 +1,296 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YOLO tasks lab</title>
+<meta name="claude:search" content="Interactive teaching lab showing real YOLO26n predictions on car-part test images for ten tasks: classification, detection, instance segmentation, pose, oriented boxes, tracking, counting, small objects, synthetic scratch defects and pixel area measurement. Pick a task tab, move the confidence threshold and watch overlays, matches and metrics update; play a conveyor video with track IDs and a counting line. Looks like a machine-vision operator screen over car photos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: technical teaching lab for engineers, dense and exact
+   IDEA a machine-vision inspection station HMI: live camera view with overlays, task selector, threshold dial, verdict
+   PICTURE the camera view (real test image or conveyor video) with the selected task's overlays drawn at true pixel scale
+   COLOUR graphite ground, white ink, signal orange for the live overlay accent, cyan for ground truth, amber for misses
+   TYPE IBM Plex Sans KR throughout, tabular numbers
+   LAYOUT laptop: title + task tabs across the top, camera view left, control/metric panel right, all-task table below; phone: title, tabs, view, controls */
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#0e1013);--ink:light-dark(#15171a,#eceef0);--mut:light-dark(#55606b,#9aa4ae);--line:light-dark(#d6d9dc,#262b31);--panel:light-dark(#ffffff,#161a1f);--hmi:#1a1d22;--hmi2:#23272e;--acc:#ff6a1a;--gt:#2fd3ff;--miss:#ffbf1f;--ok:#3ccf7a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--hmi);color:#eceef0}
+h1{font-size:clamp(28px,3.6vw,42px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-size:clamp(22px,2.4vw,28px);line-height:1.1;letter-spacing:-.01em;margin:0 0 8px}
+.lede{margin:0 0 16px;color:#b9c1c9;max-width:78ch}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.tabs button{font:inherit;font-size:14px;color:#d5dbe1;background:var(--hmi2);border:1px solid #343a43;border-radius:6px;padding:8px 12px;min-height:40px;cursor:pointer}
+.tabs button:hover{border-color:#5b6470}
+.tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#111;font-weight:700}
+.tabs button:focus-visible,.pick button:focus-visible{outline:2px solid var(--gt);outline-offset:2px}
+.g1{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}
+.view{background:#000;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px #343a43}
+.fig{position:relative;aspect-ratio:1}.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.view.wide .fig{aspect-ratio:3/2}
+.crops{display:none;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:12px;background:var(--hmi2)}
+.crops figure{margin:0;background:var(--hmi);border-radius:6px;padding:8px;font-size:13px;color:#d5dbe1}
+.crops img{display:block;width:100%;height:110px;object-fit:contain;background:#000;border-radius:4px;margin-bottom:6px}
+.crops .gt{font-weight:700;margin-bottom:4px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 3.2em;gap:6px;align-items:center;font-size:13px}
+.bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar i{display:block;height:4px;background:#4a525c;grid-column:1/3;margin:-2px 0 3px}
+.bar i b{display:block;height:100%;background:var(--acc)}
+.bar.hit span{color:var(--ok)}.bar.hit i b{background:var(--ok)}
+.ctl{background:var(--hmi2);border:1px solid #343a43;border-radius:8px;padding:14px;color:#d5dbe1}
+.ctl label{display:block;font-size:14px;margin:8px 0 0}
+.ctl label b{float:right;font-variant-numeric:tabular-nums;color:#fff}
+input[type=range]{width:100%;height:32px;accent-color:var(--acc);margin:0}
+.tg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0;font-size:14px}
+.tg label{display:flex;gap:6px;align-items:center;margin:0}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc)}
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.pick button{font:inherit;font-size:13px;min-width:44px;min-height:36px;border-radius:6px;border:1px solid #3d444e;background:var(--hmi);color:#d5dbe1;cursor:pointer}
+.pick button[aria-pressed=true]{border-color:var(--acc);color:#fff;box-shadow:inset 0 -3px 0 var(--acc)}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 4px}
+.kv div{border-top:2px solid #4a525c;padding-top:4px;font-size:13px;color:#b9c1c9}
+.kv div.a{border-color:var(--acc)}.kv div.g{border-color:var(--gt)}.kv div.m{border-color:var(--miss)}.kv div.o{border-color:var(--ok)}
+.kv b{display:block;font-size:22px;color:#fff;font-variant-numeric:tabular-nums;line-height:1.2}
+.desc{font-size:14px;color:#c3cad1;margin:10px 0 0}
+.desc em{font-style:normal;color:#fff;font-weight:600}
+.ctl .scroll{max-height:240px;overflow:auto;margin-top:8px}
+.ctl table th,.ctl table td{border-color:#343a43;color:#d5dbe1}
+.verdict{display:inline-block;padding:2px 10px;border-radius:4px;font-weight:700;color:#111}
+.btns{display:flex;gap:8px;margin-top:8px}
+.btns button{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:6px;border:1px solid #3d444e;background:var(--hmi);color:#fff;cursor:pointer}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:13px;color:#b9c1c9}
+.leg i{display:inline-block;width:14px;height:10px;border:2px solid;margin-right:5px;vertical-align:-1px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+th{font-weight:600;color:var(--mut)}
+tr.on td{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.note{font-size:14px;color:var(--mut);margin:10px 0 0;max-width:90ch}
+@media(max-width:900px){.g1{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.kv b{font-size:19px}}
+</style>
+</head>
+<body>
+<section class="band top"><div class="wrap">
+<h1>YOLO 10개 기능, 같은 차량 부품 이미지 위에서</h1>
+<p class="lede">Carparts-seg test 이미지에 대한 실제 YOLO26n 예측입니다(CPU · 8 epoch). 기능을 고르고 confidence threshold를 움직이면 overlay·매칭·지표가 다시 계산됩니다. Tracking 영상과 defect scratch는 합성입니다.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="g1">
+  <div class="view" id="view"><div class="fig" id="fig"><canvas id="cv"></canvas></div><div class="crops" id="crops"></div></div>
+  <div class="ctl" id="ctl">
+    <div id="pickWrap"><div style="font-size:14px">이미지</div><div class="pick" id="pick"></div></div>
+    <label for="conf">confidence threshold <b id="confv"></b></label>
+    <input type="range" id="conf" min="0.05" max="0.95" step="0.05" value="0.4">
+    <div class="tg" id="tg"></div>
+    <div id="extra"></div>
+    <div class="kv" id="kv"></div>
+    <p class="desc" id="desc"></p>
+    <div class="leg" id="leg"></div>
+  </div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Test split 전체 지표</h2>
+<div class="scroll"><table id="sum"></table></div>
+<p class="note">Detection·Segmentation·Counting·Small·Area·Tracking은 같은 yolo11n-seg 모델의 결과입니다. Pose·OBB·Classification 라벨은 seg polygon에서 파생했습니다(차량 keypoint 8점, minAreaRect, instance crop). 학습 예산이 작아 절대값보다 task 간 구조 비교용입니다.</p>
+</div></section>
+
+<script src="data.js"></script>
+<script>
+{
+const D = window.DATA, NAMES = D.classes, $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hue = c => `hsl(${(c * 137.5) % 360} 85% 60%)`;
+const TABS = [['cls','Classification'],['det','Object Detection'],['seg','Instance Segmentation'],['pose','Pose Estimation'],['obb','OBB'],
+  ['track','Tracking'],['count','Counting'],['small','Small Object'],['defect','Defect Detection'],['area','Area (pixel)']];
+const S = {tab:'det', scene:0, dscene:0, conf:0.4, gt:true, sahi:true, aabb:false, frame:0, play:false};
+const imgs = {}, load = (k, src) => { const i = new Image(); i.onload = draw; i.src = src; imgs[k] = i; return i; };
+D.scenes.forEach((s, i) => load('s' + i, s.img)); D.defect.forEach((s, i) => load('d' + i, s.img)); load('strip', D.track.img);
+const cv = $('cv'), ctx = cv.getContext('2d');
+const iou = (a, b) => { const w = Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])), h = Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1])), i = w * h;
+  return i / ((a[2]-a[0])*(a[3]-a[1]) + (b[2]-b[0])*(b[3]-b[1]) - i || 1); };
+const pbox = p => { let x1=1e9,y1=1e9,x2=-1e9,y2=-1e9; for (let i=0;i<p.length;i+=2){x1=Math.min(x1,p[i]);x2=Math.max(x2,p[i]);y1=Math.min(y1,p[i+1]);y2=Math.max(y2,p[i+1]);} return [x1,y1,x2,y2]; };
+function match(preds, gts, thr = 0.5) { // greedy, class-aware; preds sorted by score
+  const used = new Set(), tp = new Set();
+  [...preds].map((p, i) => [p, i]).sort((a, b) => b[0].s - a[0].s).forEach(([p, i]) => {
+    let best = -1, bi = -1; gts.forEach((g, j) => { if (!used.has(j) && (g.c ?? 0) === (p.c ?? 0)) { const v = iou(p.b, g.b); if (v > best) { best = v; bi = j; } } });
+    if (best >= thr) { used.add(bi); tp.add(i); } });
+  return {tp, used};
+}
+const sc = () => D.scenes[S.scene];
+const gtB = s => s.gt.map(g => ({c: g.c, b: pbox(g.p), a: g.a}));
+function setup() {
+  $('tabs').innerHTML = TABS.map(([k, n]) => `<button role="tab" data-t="${k}" aria-selected="${k === S.tab}">${n}</button>`).join('');
+  $('tabs').onclick = e => { const t = e.target.closest('button'); if (t) { S.tab = t.dataset.t; S.play = false; render(); } };
+  $('conf').oninput = e => { S.conf = +e.target.value; render(); };
+}
+function picker() {
+  const isD = S.tab === 'defect', n = isD ? D.defect.length : D.scenes.length, cur = isD ? S.dscene : S.scene;
+  $('pickWrap').style.display = ['cls','track','count'].includes(S.tab) ? 'none' : '';
+  $('pick').innerHTML = Array.from({length: n}, (_, i) => `<button aria-pressed="${i === cur}" data-i="${i}">${isD ? (D.defect[i].gt.length ? 'NG' : 'OK') + ' ' + (i + 1) : i + 1}</button>`).join('');
+  $('pick').onclick = e => { const b = e.target.closest('button'); if (b) { if (isD) S.dscene = +b.dataset.i; else S.scene = +b.dataset.i; render(); } };
+}
+function toggles(list) {
+  $('tg').innerHTML = list.map(([k, n]) => `<label><input type="checkbox" id="t_${k}" ${S[k] ? 'checked' : ''}>${n}</label>`).join('');
+  list.forEach(([k]) => $('t_' + k).onchange = e => { S[k] = e.target.checked; render(); });
+}
+const kv = arr => $('kv').innerHTML = arr.map(([l, v, c]) => `<div class="${c || ''}">${esc(l)}<b>${esc(v)}</b></div>`).join('');
+const leg = arr => $('leg').innerHTML = arr.map(([c, n]) => `<span><i style="border-color:${c}"></i>${esc(n)}</span>`).join('');
+function size(wide) {
+  $('view').classList.toggle('wide', !!wide);
+  const r = $('fig').getBoundingClientRect(), dpr = devicePixelRatio || 1;
+  cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+  return cv.width / (wide ? 960 : 640);
+}
+function rect(b, k, col, lw = 2, dash) { ctx.setLineDash(dash ? [6, 4] : []); ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.strokeRect(b[0]*k, b[1]*k, (b[2]-b[0])*k, (b[3]-b[1])*k); ctx.setLineDash([]); }
+function label(t, x, y, col) { ctx.font = `600 ${Math.max(12, cv.width / 55)}px "IBM Plex Sans KR",sans-serif`; const w = ctx.measureText(t).width + 8, h = Math.max(16, cv.width / 40);
+  ctx.fillStyle = col; ctx.fillRect(x, Math.max(0, y - h), w, h); ctx.fillStyle = '#111'; ctx.fillText(t, x + 4, Math.max(h, y) - h * 0.25); }
+function poly(p, k, fill, stroke, lw = 1.5) { ctx.beginPath(); for (let i = 0; i < p.length; i += 2) ctx[i ? 'lineTo' : 'moveTo'](p[i]*k, p[i+1]*k); ctx.closePath();
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); } }
+const short = n => n.replace('front_','F ').replace('back_','B ').replace('left_','L ').replace('right_','R ').replace('_light',' light').replace('_mirror',' mirror');
+
+const VIEW = {
+  det() { const s = sc(), k = size(), P = s.seg.filter(p => p.s >= S.conf), G = gtB(s), m = match(P, G);
+    ctx.drawImage(imgs['s' + S.scene], 0, 0, cv.width, cv.height);
+    if (S.gt) G.forEach((g, j) => rect(g.b, k, m.used.has(j) ? 'rgba(47,211,255,.6)' : '#ffbf1f', m.used.has(j) ? 1 : 3, !m.used.has(j)));
+    P.forEach((p, i) => { const c = m.tp.has(i) ? '#ff6a1a' : '#ff2f5b'; rect(p.b, k, c, 2); label(`${short(NAMES[p.c])} ${p.s.toFixed(2)}`, p.b[0]*k, p.b[1]*k, c); });
+    const tp = m.tp.size; kv([['TP', tp, 'a'], ['FP', P.length - tp], ['FN', G.length - m.used.size, 'm'], ['Precision', (tp / (P.length || 1)).toFixed(2)], ['Recall', (tp / (G.length || 1)).toFixed(2)], ['GT', G.length, 'g']]);
+    leg([['#ff6a1a','TP pred'],['#ff2f5b','FP pred'],['#ffbf1f','FN (missed GT)'],['#2fd3ff','matched GT']]);
+    return `seg 모델의 <em>box branch</em>. 매칭: 같은 class, IoU ≥ 0.5, score 순 greedy. threshold를 내리면 recall↑·precision↓. Test Box mAP50 <em>${D.summary.det.mAP50.toFixed(3)}</em>.`; },
+  seg() { const s = sc(), k = size(), P = s.seg.filter(p => p.s >= S.conf);
+    ctx.drawImage(imgs['s' + S.scene], 0, 0, cv.width, cv.height);
+    P.forEach(p => poly(p.p, k, hue(p.c).replace('60%)', '60% / .45)'), hue(p.c), 2));
+    if (S.gt) s.gt.forEach(g => poly(g.p, k, null, '#2fd3ff', 1.2));
+    P.forEach(p => { const b = p.b; label(short(NAMES[p.c]), b[0]*k, b[1]*k, hue(p.c)); });
+    kv([['instances', P.length, 'a'], ['GT', s.gt.length, 'g'], ['Mask mAP50', D.summary.seg.mAP50.toFixed(3)]]);
+    leg([['#2fd3ff','GT polygon'],['#ff6a1a','pred mask (class colour)']]);
+    return `mask = Σ coef<sub>k</sub>·Proto<sub>k</sub>. Proto는 P3 해상도(160²) → upsample이라 얇은 경계·작은 부품에서 오차가 커집니다. <code>retina_masks=True</code>로 원본 해상도 출력.`; },
+  pose() { const s = sc(), k = size(); ctx.drawImage(imgs['s' + S.scene], 0, 0, cv.width, cv.height);
+    const P = s.pose.filter(p => p.s >= S.conf), E = [[0,1],[2,3],[4,5],[6,7],[0,4],[1,5],[2,4],[3,5]];
+    P.forEach(p => { rect(p.b, k, '#ff6a1a', 2); label(`car ${p.s.toFixed(2)}`, p.b[0]*k, p.b[1]*k, '#ff6a1a');
+      ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,255,255,.7)';
+      E.forEach(([a, b]) => { const A = p.k[a], B = p.k[b]; if (A[2] > .5 && B[2] > .5) { ctx.beginPath(); ctx.moveTo(A[0]*k, A[1]*k); ctx.lineTo(B[0]*k, B[1]*k); ctx.stroke(); } });
+      p.k.forEach((q, i) => { if (q[2] > .5) { ctx.fillStyle = hue(i * 3); ctx.beginPath(); ctx.arc(q[0]*k, q[1]*k, Math.max(5, cv.width / 110), 0, 7); ctx.fill(); ctx.strokeStyle = '#111'; ctx.stroke();
+        label(D.kpts[i].replace('_light','').replace('_mirror',' mirror').replace(/_/g,' '), q[0]*k + 8, q[1]*k + 6, hue(i * 3)); } }); });
+    const vis = P[0] ? P[0].k.filter(q => q[2] > .5).length : 0;
+    kv([['cars', P.length, 'a'], ['visible kpt', `${vis} / 8`], ['OKS mAP50', D.summary.pose.pose_mAP50.toFixed(3), 'g']]);
+    leg([['#ff6a1a','car box'],['#fff','kpt conf > 0.5']]);
+    return `라벨은 seg polygon에서 파생: 차량 1대 = 1 instance, 부품 중심 8점(lights, mirrors, hood, trunk). <em>flip_idx</em>로 좌우 flip 시 L/R keypoint 교환. 보이는 keypoint 조합으로 차량 방향을 판단합니다.`; },
+  obb() { const s = sc(), k = size(); ctx.drawImage(imgs['s' + S.scene], 0, 0, cv.width, cv.height);
+    const P = s.obb.filter(p => p.s >= S.conf);
+    if (S.aabb) s.seg.filter(p => p.s >= S.conf).forEach(p => rect(p.b, k, 'rgba(255,255,255,.55)', 1, true));
+    P.forEach(p => { poly(p.q, k, null, hue(p.c), 2.5); label(short(NAMES[p.c]), p.q[0]*k, p.q[1]*k, hue(p.c)); });
+    kv([['OBB', P.length, 'a'], ['fill AABB', D.summary.fill.AABB.toFixed(2)], ['fill OBB', D.summary.fill.OBB.toFixed(2), 'g']]);
+    leg([['#ff6a1a','OBB (class colour)'],['rgba(255,255,255,.7)','AABB (detect)']]);
+    return `GT = polygon의 minAreaRect. fill ratio(polygon 면적 / box 면적, test median)가 AABB보다 높아 회전 증강 이미지에서 배경·이웃 부품 포함이 줄어듭니다. Test mAP50 <em>${D.summary.obb.mAP50.toFixed(3)}</em>.`; },
+  small() { const s = sc(), k = size(); ctx.drawImage(imgs['s' + S.scene], 0, 0, cv.width, cv.height);
+    const G = gtB(s), sm = G.map((g, j) => [g, j]).filter(([g]) => g.a < 2500);
+    const stat = src => { const P = src.filter(p => p.s >= S.conf); const m = match(P, G); return {m, hit: sm.filter(([, j]) => m.used.has(j)).length}; };
+    const F = stat(s.seg), H = stat(s.sahi), cur = S.sahi ? H : F;
+    sm.forEach(([g, j]) => { const ok = cur.m.used.has(j); rect(g.b, k, ok ? '#3ccf7a' : '#ffbf1f', 3, !ok); label(short(NAMES[g.c]), g.b[0]*k, g.b[3]*k + 18, ok ? '#3ccf7a' : '#ffbf1f'); });
+    kv([['small GT', sm.length, 'g'], ['full hit', F.hit], ['SAHI hit', H.hit, 'o']]);
+    leg([['#3ccf7a','small GT detected'],['#ffbf1f','small GT missed']]);
+    const a = Object.values(D.summary.small);
+    return `small = polygon 면적 < 50² px(미러·라이트). SAHI = 원본 + 384 tile을 640으로 upscale 추론 후 class-wise NMS 병합. Test AP50 small: full <em>${a[0]['mAP50 small'].toFixed(3)}</em> → SAHI <em>${a[1]['mAP50 small'].toFixed(3)}</em>, 추론 ${(a[1]['s/img'] / a[0]['s/img']).toFixed(1)}×.`; },
+  area() { const s = sc(), k = size(); ctx.drawImage(imgs['s' + S.scene], 0, 0, cv.width, cv.height);
+    const P = s.seg.filter(p => p.s >= S.conf), G = gtB(s), m = match(P, G);
+    const wheels = P.filter(p => NAMES[p.c] === 'wheel').map(p => p.b[3] - p.b[1]).sort((a, b) => a - b);
+    const mmpx = wheels.length ? 650 / wheels[wheels.length >> 1] : null;
+    const rows = [];
+    [...m.tp].forEach(i => { const p = P[i]; let bj = -1, bv = 0; G.forEach((g, j) => { if (g.c === p.c) { const v = iou(p.b, g.b); if (v > bv) { bv = v; bj = j; } } });
+      poly(p.p, k, hue(p.c).replace('60%)', '60% / .4)'), hue(p.c), 1.5); rows.push([NAMES[p.c], p.a, G[bj].a]); });
+    rows.sort((a, b) => b[2] - a[2]);
+    $('extra').innerHTML = `<div class="scroll"><table><tr><th>part</th><th></th><th>pred px</th><th>GT px</th><th>err</th>${mmpx ? '<th>cm²</th>' : ''}</tr>${rows.map(r =>
+      `<tr><td>${esc(short(r[0]))}</td><td></td><td>${r[1]}</td><td>${r[2]}</td><td>${((r[1] - r[2]) / r[2] * 100).toFixed(1)}%</td>${mmpx ? `<td>${(r[1] * mmpx * mmpx / 100).toFixed(0)}</td>` : ''}</tr>`).join('')}</table></div>`;
+    const e = rows.map(r => Math.abs(r[1] - r[2]) / r[2]).sort((a, b) => a - b);
+    kv([['matched', rows.length, 'a'], ['median |err|', e.length ? (e[e.length >> 1] * 100).toFixed(1) + '%' : '-'], ['mm/px', mmpx ? mmpx.toFixed(2) : '-', 'g']]);
+    leg([]);
+    return `면적 = mask 픽셀 수(<code>retina_masks</code>). cm²는 wheel ⌀ 650 mm 가정 scale이며 원근 미보정이라 같은 평면에서만 유효합니다. Test median |rel err| <em>${(D.summary.area.med_abs_rel * 100).toFixed(1)}%</em>.`; },
+  defect() { const s = D.defect[S.dscene], k = size(); ctx.drawImage(imgs['d' + S.dscene], 0, 0, cv.width, cv.height);
+    const P = s.pr.filter(p => p.s >= S.conf), G = s.gt.map(b => ({b, c: 0})), m = match(P.map(p => ({...p, c: 0})), G, 0.3);
+    G.forEach(g => rect(g.b, k, '#2fd3ff', 1.5));
+    P.forEach((p, i) => { const c = m.tp.has(i) ? '#ff6a1a' : '#ff2f5b'; rect(p.b, k, c, 2); label(p.s.toFixed(2), p.b[0]*k, p.b[1]*k, c); });
+    const ng = P.length > 0, truth = G.length > 0, ok = ng === truth;
+    $('extra').innerHTML = `<p style="margin:6px 0 0;font-size:14px">판정 <span class="verdict" style="background:${ng ? '#ff6a1a' : '#3ccf7a'}">${ng ? 'NG' : 'OK'}</span> · 실제 ${truth ? 'NG' : 'OK'} → ${ok ? '정상 판정' : (truth ? '<b style="color:#ffbf1f">escape</b>' : '<b style="color:#ffbf1f">overkill</b>')}</p>`;
+    kv([['TP', m.tp.size, 'a'], ['FP', P.length - m.tp.size], ['FN', G.length - m.used.size, 'm']]);
+    leg([['#2fd3ff','GT scratch'],['#ff6a1a','pred TP'],['#ff2f5b','pred FP']]);
+    const d = D.summary.defect; return `panel mask 안에 합성한 scratch(두께 1~3 px). image-level 판정 = conf 이상 box가 하나라도 있으면 NG. Test mAP50 <em>${d.mAP50.toFixed(3)}</em>, conf 0.25에서 escape <em>${(d.oknG['0.25'].escape * 100).toFixed(1)}%</em> · overkill <em>${(d.oknG['0.25'].overkill * 100).toFixed(1)}%</em>.`; },
+  cls() { $('extra').innerHTML = ''; kv([['top1', D.summary.cls.top1.toFixed(3), 'a'], ['top5', D.summary.cls.top5.toFixed(3)], ['L/R swap', `${D.summary.cls.lr_swap}/${D.summary.cls.err}`, 'm']]); leg([]);
+    $('crops').innerHTML = D.cls.map(c => `<figure><img src="${c.img}" alt="${esc(c.gt)} crop"><div class="gt">GT ${esc(short(c.gt))}</div>${c.top.map(([n, v]) =>
+      `<div class="bar ${n === c.gt ? 'hit' : ''}"><span>${esc(short(n))}</span>${(v * 100).toFixed(0)}%<i><b style="width:${v * 100}%"></b></i></div>`).join('')}</figure>`).join('');
+    return `instance bbox crop(+10%)만 입력하는 22-class 분류기(yolo11n-cls, 128 px). crop에는 차량 방향 문맥이 없어 <em>left/right</em> 쌍 혼동이 주 오류입니다. threshold는 이 탭에 쓰이지 않습니다.`; },
+};
+function trackState(upto) { // ids seen & line crossing up to frame
+  const T = D.track, line = T.win / 2, last = {}, done = new Set(), cnt = {};
+  for (let f = 0; f <= upto; f++) { const x0 = T.xs[f]; T.frames[f].forEach(([id, c, x1, y1, x2, y2]) => { const cx = (x1 + x2) / 2 - x0;
+    if (id in last && last[id] > line && cx <= line && !done.has(id)) { done.add(id); cnt[c] = (cnt[c] || 0) + 1; } last[id] = cx; }); }
+  return {cnt, ids: Object.keys(last).length};
+}
+function drawTrack(counting) {
+  const T = D.track, k = size(true), f = S.frame, x0 = T.xs[f], im = imgs.strip;
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cv.width, cv.height);
+  if (im.complete) ctx.drawImage(im, x0 * T.scale, 0, T.win * T.scale, 640 * T.scale, 0, 0, cv.width, cv.height);
+  T.frames[f].forEach(([id, c, x1, y1, x2, y2]) => { if (counting && NAMES[c] !== 'wheel') return; const col = hue(id); rect([x1 - x0, y1, x2 - x0, y2], k, col, 2); label(`#${id}${counting ? '' : ' ' + short(NAMES[c])}`, (x1 - x0) * k, y1 * k, col); });
+  const st = trackState(f);
+  if (counting) { ctx.strokeStyle = '#ff6a1a'; ctx.lineWidth = 3; ctx.setLineDash([10, 6]); ctx.beginPath(); ctx.moveTo(cv.width / 2, 0); ctx.lineTo(cv.width / 2, cv.height); ctx.stroke(); ctx.setLineDash([]);
+    const w = NAMES.indexOf('wheel'); label(`wheel count ${st.cnt[w] || 0}`, cv.width / 2 + 8, 40, '#ff6a1a'); }
+  return st;
+}
+function trackPanel(counting) {
+  const T = D.track, st = drawTrack(counting), tot = Object.values(T.gt).reduce((a, b) => a + b, 0), w = NAMES.indexOf('wheel');
+  if (!$('frame')) $('extra').innerHTML = `<label for="frame">frame <b id="fv"></b></label><input type="range" id="frame" min="0" max="${T.xs.length - 1}" step="1"><div class="btns"><button id="playb">재생</button><button id="rst">처음</button></div>`;
+  $('frame').value = S.frame; $('fv').textContent = `${S.frame + 1} / ${T.xs.length}`; $('playb').textContent = S.play ? '정지' : '재생';
+  $('frame').oninput = e => { S.frame = +e.target.value; S.play = false; render(); };
+  $('playb').onclick = () => { S.play = !S.play; if (S.play && S.frame >= T.xs.length - 1) S.frame = 0; render(); tick(); };
+  $('rst').onclick = () => { S.frame = 0; S.play = false; render(); };
+  if (counting) { const cw = Object.values(st.cnt).reduce((a, b) => a + b, 0);
+    kv([['wheel crossed', st.cnt[w] || 0, 'a'], ['wheel GT', T.gt.wheel || 0, 'g'], ['all crossed', cw], ['all GT', tot, 'g']]);
+    leg([['#ff6a1a','counting line'],['#fff','wheel track (ID colour)']]);
+    const c = D.summary.count; return `track 중심이 line을 우→좌로 지나갈 때 ID당 1회 count. 끝까지 재생하면 GT와 비교됩니다. 정지 이미지 기준 wheel count MAE <em>${c.wheel_MAE.toFixed(3)}</em>, exact <em>${(c.wheel_exact * 100).toFixed(1)}%</em>.`; }
+  kv([['IDs so far', st.ids, 'a'], ['GT instances', tot, 'g'], ['FPS (CPU)', D.summary.track.fps.toFixed(1)]]);
+  leg([['#fff','box colour = track ID']]);
+  return `test 이미지 8장을 이어 붙인 strip 위로 960×640 창이 24 px/frame 이동(합성). ByteTrack: Kalman 예측 + high/low score 2단 association. 최종 ID 수 <em>${D.summary.track.ids}</em> vs GT <em>${D.summary.track.gt}</em> → 차이는 ID fragment·미검.`;
+}
+let timer = null;
+function tick() { clearTimeout(timer); if (!S.play) return; if (S.frame < D.track.xs.length - 1) { S.frame++; render(); timer = setTimeout(tick, 70); } else { S.play = false; render(); } }
+function draw() { render(true); }
+function render(soft) {
+  $('tabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === S.tab));
+  $('confv').textContent = S.conf.toFixed(2);
+  const isCls = S.tab === 'cls', vid = S.tab === 'track' || S.tab === 'count';
+  $('fig').style.display = isCls ? 'none' : ''; $('crops').style.display = isCls ? 'grid' : 'none';
+  if (!soft || !vid) { if (!vid || !$('frame')) $('extra').innerHTML = ''; }
+  picker();
+  toggles({det: [['gt','GT box']], seg: [['gt','GT polygon']], obb: [['aabb','AABB 비교']], small: [['sahi','SAHI 병합']]}[S.tab] || []);
+  $('desc').innerHTML = vid ? trackPanel(S.tab === 'count') : VIEW[S.tab]();
+  summary();
+}
+function summary() {
+  const M = D.summary, sm = Object.values(M.small), on = {cls:0, det:1, seg:2, pose:3, obb:4, track:5, count:6, small:7, defect:8, area:9};
+  const R = [['Classification','top1 / top5',`${M.cls.top1.toFixed(3)} / ${M.cls.top5.toFixed(3)}`],
+    ['Object Detection','Box mAP50 / 50-95',`${M.det.mAP50.toFixed(3)} / ${M.det.mAP50_95.toFixed(3)}`],
+    ['Instance Segmentation','Mask mAP50 / 50-95',`${M.seg.mAP50.toFixed(3)} / ${M.seg.mAP50_95.toFixed(3)}`],
+    ['Pose Estimation','OKS mAP50 / 50-95',`${M.pose.pose_mAP50.toFixed(3)} / ${M.pose.pose_mAP50_95.toFixed(3)}`],
+    ['OBB','mAP50 / 50-95',`${M.obb.mAP50.toFixed(3)} / ${M.obb.mAP50_95.toFixed(3)}`],
+    ['Tracking','unique IDs / GT',`${M.track.ids} / ${M.track.gt}`],
+    ['Counting','wheel MAE / exact',`${M.count.wheel_MAE.toFixed(3)} / ${(M.count.wheel_exact * 100).toFixed(1)}%`],
+    ['Small Object','AP50 small full → SAHI',`${sm[0]['mAP50 small'].toFixed(3)} → ${sm[1]['mAP50 small'].toFixed(3)}`],
+    ['Defect Detection','mAP50 / P / R',`${M.defect.mAP50.toFixed(3)} / ${M.defect.P.toFixed(3)} / ${M.defect.R.toFixed(3)}`],
+    ['Area (pixel)','median |rel err|',`${(M.area.med_abs_rel * 100).toFixed(1)}%`]];
+  $('sum').innerHTML = `<tr><th>기능</th><th>metric</th><th>test</th></tr>` + R.map((r, i) => `<tr class="${on[S.tab] === i ? 'on' : ''}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+}
+setup();
+const ro = new ResizeObserver(() => render(true)); ro.observe($('fig'));
+render();
+}
+</script>
+</body>
+</html>

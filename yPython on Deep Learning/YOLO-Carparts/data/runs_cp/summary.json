@@ -1,0 +1,170 @@
+{
+ "M": {
+  "cls": {
+   "top1": 0.5502328872680664,
+   "top5": 0.9434464573860168,
+   "n_test": 1503,
+   "err": 676,
+   "lr_swap": 293
+  },
+  "det": {
+   "mAP50": 0.463581637741898,
+   "mAP50_95": 0.3394028785534316
+  },
+  "seg": {
+   "mAP50": 0.4623311102261043,
+   "mAP50_95": 0.33564935528313206
+  },
+  "seg_cls": {
+   "box AP50": {
+    "back_bumper": 0.556,
+    "back_door": 0.069,
+    "back_glass": 0.396,
+    "back_left_door": 0.231,
+    "back_left_light": 0.448,
+    "back_light": 0.087,
+    "back_right_door": 0.272,
+    "back_right_light": 0.378,
+    "front_bumper": 0.906,
+    "front_door": 0.137,
+    "front_glass": 0.964,
+    "front_left_door": 0.49,
+    "front_left_light": 0.459,
+    "front_light": 0.06,
+    "front_right_door": 0.344,
+    "front_right_light": 0.405,
+    "hood": 0.969,
+    "left_mirror": 0.453,
+    "right_mirror": 0.492,
+    "tailgate": 0.3,
+    "trunk": 0.89,
+    "wheel": 0.892
+   },
+   "mask AP50": {
+    "back_bumper": 0.55,
+    "back_door": 0.069,
+    "back_glass": 0.395,
+    "back_left_door": 0.206,
+    "back_left_light": 0.476,
+    "back_light": 0.089,
+    "back_right_door": 0.259,
+    "back_right_light": 0.384,
+    "front_bumper": 0.906,
+    "front_door": 0.137,
+    "front_glass": 0.965,
+    "front_left_door": 0.441,
+    "front_left_light": 0.459,
+    "front_light": 0.064,
+    "front_right_door": 0.335,
+    "front_right_light": 0.403,
+    "hood": 0.961,
+    "left_mirror": 0.446,
+    "right_mirror": 0.495,
+    "tailgate": 0.302,
+    "trunk": 0.93,
+    "wheel": 0.899
+   }
+  },
+  "pose": {
+   "box_mAP50": 0.9976446239853388,
+   "pose_mAP50": 0.955589376717032,
+   "pose_mAP50_95": 0.7008534599526252
+  },
+  "fill": {
+   "AABB": 0.6679999828338623,
+   "OBB": 0.7480000257492065
+  },
+  "obb": {
+   "mAP50": 0.15746162350258172,
+   "mAP50_95": 0.08926278527286552
+  },
+  "track": {
+   "frames": 281,
+   "fps": 14.11319368832667,
+   "gt": 63,
+   "ids": 66,
+   "crossed": 40
+  },
+  "count": {
+   "wheel_MAE": 0.37681159420289856,
+   "wheel_exact": 0.7246376811594203,
+   "all_MAE": 3.2572463768115942,
+   "all_bias": -3.0615942028985508,
+   "cross_wheel": 5,
+   "gt_wheel_video": 7
+  },
+  "small": {
+   "full@640": {
+    "mAP50-95 all": 0.318,
+    "mAP50 all": 0.4419,
+    "mAP50-95 small": 0.1539,
+    "mAP50 small": 0.2633,
+    "mAP50-95 medium": 0.226,
+    "mAP50 medium": 0.3678,
+    "mAP50-95 large": 0.3398,
+    "mAP50 large": 0.4588,
+    "s/img": 0.0804,
+    "AP50 left_mirror": 0.468,
+    "AP50 right_mirror": 0.373,
+    "AP50 back_light": 0.08,
+    "AP50 front_light": 0.001,
+    "AP50 wheel": 0.901
+   },
+   "SAHI (full + 384 tile\u2192640)": {
+    "mAP50-95 all": 0.2608,
+    "mAP50 all": 0.3789,
+    "mAP50-95 small": 0.1474,
+    "mAP50 small": 0.2413,
+    "mAP50-95 medium": 0.1713,
+    "mAP50 medium": 0.2908,
+    "mAP50-95 large": 0.2818,
+    "mAP50 large": 0.3984,
+    "s/img": 0.3202,
+    "AP50 left_mirror": 0.416,
+    "AP50 right_mirror": 0.346,
+    "AP50 back_light": 0.076,
+    "AP50 front_light": 0.001,
+    "AP50 wheel": 0.765
+   }
+  },
+  "defect": {
+   "P": 0.871648160938539,
+   "R": 0.6806915485033853,
+   "mAP50": 0.7678297956776435,
+   "mAP50_95": 0.5551088965642759,
+   "oknG": {
+    "0.1": {
+     "escape": 0.091,
+     "overkill": 0.161
+    },
+    "0.25": {
+     "escape": 0.15,
+     "overkill": 0.054
+    },
+    "0.4": {
+     "escape": 0.182,
+     "overkill": 0.018
+    },
+    "0.5": {
+     "escape": 0.227,
+     "overkill": 0.0
+    }
+   }
+  },
+  "area": {
+   "n": 1410,
+   "med_abs_rel": 0.04556381192229509,
+   "p90_abs_rel": 0.19978539711309673,
+   "bias": 0.022818678693621523
+  }
+ },
+ "T": {
+  "cls": 4.392598366737365,
+  "seg": 48.725484756628674,
+  "pose": 7.987330404917399,
+  "obb": 12.210144511858623,
+  "track_fps": 14.11319368832667,
+  "defect": 11.621730343500774
+ },
+ "quick": false
+}
