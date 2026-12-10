@@ -4,7 +4,7 @@ Ultralytics YOLO 기반 교육자료 1세트입니다. 이 세트는 이론·결
 
 | 세트 | 주제 | 데이터 | 모델 | 슬라이드 |
 |---|---|---|---|---|
-| `1_Carparts_YOLO26` | YOLO 기능 10종 실습과 YOLO 버전 비교 | Ultralytics Carparts-seg (23 class polygon, 3,156 / 401 / 276장, 640², CC BY 4.0) | **YOLO26n** (seg / cls / pose / obb / detect) | 16장 |
+| `1_Carparts_YOLO26` | YOLO 기능 10종 실습과 YOLO 버전 비교 | Ultralytics Carparts-seg (23 class polygon, 3,156 / 401 / 276장, 640², CC BY 4.0) | **YOLO26n** (seg / cls / pose / obb / detect) | 17장 |
 
 학습은 모두 CPU(Intel Core Ultra X7 358H, 16 thread)에서 8~20 epoch로 수행했습니다. 수치는 수렴 전 값이므로 절대 성능보다 방법 간 비교 용도로 읽어야 합니다.
 
@@ -24,7 +24,8 @@ Ultralytics YOLO 기반 교육자료 1세트입니다. 이 세트는 이론·결
 | 6 | Local CPU Benchmark | 이 PC에서 v8n / v10n / 11n / 12n / 26n과 seg 모델의 ONNX·PyTorch latency, NMS-free 후처리 |
 | 7 | Dataset | 크기 분포, 누수 점검(원본 단위 split), 파생 라벨 설계, 학습 예산 |
 | 8–15 | 기능별 결과 | 아래 표 |
-| 16 | Summary | 10개 기능 test 지표 |
+| 16 | Verification: 10 Tasks | 기능별 검증 데이터, 방법·지표, test 결과, 한계 |
+| 17 | Summary | 10개 기능 test 지표 |
 
 ### 1.2 기능별 구성과 test 결과
 
@@ -70,7 +71,7 @@ Ultralytics YOLO 기반 교육자료 1세트입니다. 이 세트는 이론·결
 YOLO_edu/
 ├─ README.md
 └─ 1_Carparts_YOLO26/
-   ├─ YOLO_Carparts_교육자료.pptx     슬라이드 16장
+   ├─ YOLO_Carparts_교육자료.pptx     슬라이드 17장
    ├─ YOLO_Carparts_실습.ipynb        실행 완료(출력 포함)
    ├─ carparts_utils.py              다운로드, 파생 데이터셋(cls/obb/pose/defect), tracking, SAHI, COCO 평가
    ├─ build_nb_cp.py                 노트북 생성기
