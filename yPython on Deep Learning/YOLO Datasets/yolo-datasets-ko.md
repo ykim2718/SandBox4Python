@@ -1,5 +1,5 @@
 # YOLO Datasets for Training
-Version 4 | Created: 2026-12-10 | Updated: 2026-12-10 15:06 CST
+Version 5 | Created: 2026-12-10 | Updated: 2026-12-10 15:07 CST
 
 YOLO 교육용 공개 Dataset을 **이미지 수, 다운로드 용량, 클래스 수, 지원 기능**을 포함하여 재정리했습니다. PCB는 제외했습니다.
 
@@ -9,18 +9,18 @@ YOLO 교육용 공개 Dataset을 **이미지 수, 다운로드 용량, 클래스
 
 Table 1. Public datasets for YOLO training
 
-| Dataset                                                                                         | Source                 | Target           | Images     | Size       | Classes | YOLO Tasks                          |
-| :---------------------------------------------------------------------------------------------: | :--------------------: | :--------------: | :--------: | :--------: | :-----: | :---------------------------------: |
-| [NEU-DET](http://faculty.neu.edu.cn/songkechen/zh_CN/zdylm/263270/list/index.htm)               | Northeastern Univ.     | 철강 표면 결함   | 1,800      | 약 23 MB\* | 6       | Detection                           |
-| [Crack-seg](https://docs.ultralytics.com/datasets/segment/crack-seg/)                           | Ultralytics            | 구조물 균열      | 4,029      | 91.6 MB    | 1       | Segmentation                        |
-| [Package-seg](https://docs.ultralytics.com/datasets/segment/package-seg/)                       | Ultralytics            | 물류 포장 상자   | 2,197      | 109 MB     | 1       | Segmentation, Counting              |
-| [Carparts-seg](https://docs.ultralytics.com/datasets/segment/carparts-seg/)                     | Ultralytics            | 자동차 부품      | 3,833      | 142 MB     | 22      | Detection, Segmentation             |
-| [GC10-DET](https://github.com/lvxiaoming2019/GC10-DET-Metallic-Surface-Defect-Datasets)         | GitHub                 | 금속 표면 결함   | 2,294\*    | 314 MB\*   | 10      | Detection                           |
-| [Severstal](https://www.kaggle.com/c/severstal-steel-defect-detection)                          | Kaggle                 | 철강 표면 결함   | 약 18,000  | 1.7 GB     | 4       | Defect Segmentation                 |
-| [DOTA v1.5](https://docs.ultralytics.com/datasets/obb/dota-v2/)                                 | Ultralytics            | 항공·위성 이미지 | 2,806      | 약 2 GB    | 16      | OBB, Small Object Detection         |
-| [VisDrone](https://docs.ultralytics.com/datasets/detect/visdrone/)                              | Ultralytics            | 드론 촬영 이미지 | 8,629      | 약 2 GB    | 10      | Detection, Small Object Detection   |
-| [SKU-110K](https://docs.ultralytics.com/datasets/detect/sku-110k/)                              | Ultralytics            | 매장 진열 상품   | 11,743     | 13.6 GB    | 1       | Dense Object Detection, Counting    |
-| [COCO 2017](https://docs.ultralytics.com/datasets/detect/coco/)                                 | Ultralytics            | 일반 사물        | 123,287    | 20.3 GB    | 80      | Detection, Segmentation, Pose       |
+| #     | Dataset                                                                                         | Source                 | Target           | Images     | Size       | Classes | YOLO Tasks                          |
+| :---: | :---------------------------------------------------------------------------------------------: | :--------------------: | :--------------: | :--------: | :--------: | :-----: | :---------------------------------: |
+| 1     | [NEU-DET](http://faculty.neu.edu.cn/songkechen/zh_CN/zdylm/263270/list/index.htm)               | Northeastern Univ.     | 철강 표면 결함   | 1,800      | 약 23 MB\* | 6       | Detection                           |
+| 2     | [Crack-seg](https://docs.ultralytics.com/datasets/segment/crack-seg/)                           | Ultralytics            | 구조물 균열      | 4,029      | 91.6 MB    | 1       | Segmentation                        |
+| 3     | [Package-seg](https://docs.ultralytics.com/datasets/segment/package-seg/)                       | Ultralytics            | 물류 포장 상자   | 2,197      | 109 MB     | 1       | Segmentation, Counting              |
+| 4     | [Carparts-seg](https://docs.ultralytics.com/datasets/segment/carparts-seg/)                     | Ultralytics            | 자동차 부품      | 3,833      | 142 MB     | 22      | Detection, Segmentation             |
+| 5     | [GC10-DET](https://github.com/lvxiaoming2019/GC10-DET-Metallic-Surface-Defect-Datasets)         | GitHub                 | 금속 표면 결함   | 2,294\*    | 314 MB\*   | 10      | Detection                           |
+| 6     | [Severstal](https://www.kaggle.com/c/severstal-steel-defect-detection)                          | Kaggle                 | 철강 표면 결함   | 약 18,000  | 1.7 GB     | 4       | Defect Segmentation                 |
+| 7     | [DOTA v1.5](https://docs.ultralytics.com/datasets/obb/dota-v2/)                                 | Ultralytics            | 항공·위성 이미지 | 2,806      | 약 2 GB    | 16      | OBB, Small Object Detection         |
+| 8     | [VisDrone](https://docs.ultralytics.com/datasets/detect/visdrone/)                              | Ultralytics            | 드론 촬영 이미지 | 8,629      | 약 2 GB    | 10      | Detection, Small Object Detection   |
+| 9     | [SKU-110K](https://docs.ultralytics.com/datasets/detect/sku-110k/)                              | Ultralytics            | 매장 진열 상품   | 11,743     | 13.6 GB    | 1       | Dense Object Detection, Counting    |
+| 10    | [COCO 2017](https://docs.ultralytics.com/datasets/detect/coco/)                                 | Ultralytics            | 일반 사물        | 123,287    | 20.3 GB    | 80      | Detection, Segmentation, Pose       |
 
 출처: Ultralytics 공식 Dataset 문서, Kaggle 및 공개 연구 데이터 저장소.
 
