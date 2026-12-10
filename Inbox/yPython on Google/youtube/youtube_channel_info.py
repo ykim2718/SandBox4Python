@@ -16,7 +16,7 @@ API_VERSION = "v3"
 SCOPES = ["https://www.googleapis.com/auth/youtube.readonly"]
 
 # --- File Definitions ---
-CLIENT_SECRETS_FILE = 'client_wolf_in_fox.json'
+CLIENT_SECRETS_FILE = '<GOOGLE_OAUTH_CLIENT_FILE>.json'
 TOKEN_FILE = f"token_{API_SERVICE_NAME}_{API_VERSION}.json"
 
 

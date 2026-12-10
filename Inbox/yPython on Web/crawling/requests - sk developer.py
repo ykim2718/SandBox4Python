@@ -2,7 +2,7 @@
 y, 2016.7.1 - 8.10, requests - sk developer.py
 
 https://developers.sktelecom.com/login/
-https://developers.sktelecom.com/projects/project_16745643/services/EventDay/Console/
+https://developers.sktelecom.com/projects/<SK_PROJECT_ID>/services/EventDay/Console/
 """
 import requests
 import json
