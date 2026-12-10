@@ -27,7 +27,7 @@ def rename_file(service, file_id, new_title):
         response = service.files().update(fileId=file_id, body={'name': new_title}).execute()
         print(textwrap.fill(f"response={response}", width=100))
         """
-        {'kind': 'drive#file', 'id': '1o7CY504d-0SlrUbihnxFoDdwL6iwnq7qGEu_fInKOBs', 'name': 'renamed', 
+        {'kind': 'drive#file', 'id': '<GOOGLE_DRIVE_FILE_ID>', 'name': 'renamed', 
         'mimeType': 'application/vnd.google-apps.spreadsheet'}
         """
     except errors.HttpError as error:
@@ -49,7 +49,7 @@ def change_mimetype(service, file_id, new_mime_type):
         response = service.files().update(fileId=file_id, body={'mimeType': new_mime_type}).execute()
         print(textwrap.fill(f"response={response}", width=100))
         """
-        response={'kind': 'drive#file', 'id': '1o7CY504d-0SlrUbihnxFoDdwL6iwnq7qGEu_fInKOBs', 'name':
+        response={'kind': 'drive#file', 'id': '<GOOGLE_DRIVE_FILE_ID>', 'name':
         'application/vnd.google-apps.spreadsheet', 'mimeType': 'application/vnd.google-apps.spreadsheet'}
         """
     except errors.HttpError as error:
@@ -57,11 +57,11 @@ def change_mimetype(service, file_id, new_mime_type):
         return None
 
 
-file_id = '1o7CY504d-0SlrUbihnxFoDdwL6iwnq7qGEu_fInKOBs'
+file_id = '<GOOGLE_DRIVE_FILE_ID>'
 
 # rename_file(service, file_id, 'renamed')
 
-# file_id = "1VM_o-EDrUuRs6A2OIHPDZg8QXAkvK_YF"
+# file_id = "<GOOGLE_DRIVE_FILE_ID_2>"
 
 mime_type_of_google_sheets = 'application/vnd.google-apps.spreadsheet'
 mime_type_of_xls = 'application/vnd.ms-excel'
