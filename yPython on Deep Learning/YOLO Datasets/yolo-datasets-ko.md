@@ -1,5 +1,5 @@
 # YOLO Datasets for Training
-Version 6 | Created: 2026-12-10 | Updated: 2026-12-10 16:03 CST
+Version 7 | Created: 2026-12-10 | Updated: 2026-12-10 16:04 CST
 
 YOLO 교육용 공개 Dataset을 **이미지 수, 다운로드 용량, 클래스 수, 지원 기능**을 포함하여 재정리했습니다. PCB는 제외했습니다.
 
@@ -62,13 +62,13 @@ Fig 2. Download size of medium and large datasets
 
 Table 2. Recommended datasets for training
 
-| #     | Thumbnail                                                                        | Dataset      | Images    | Size   | Classes | YOLO Tasks                        | Uses                                                                          |
-| :---: | :------------------------------------------------------------------------------: | :----------: | :-------: | :----: | :-----: | :-------------------------------: | :---------------------------------------------------------------------------: |
-| 1     | <img src="yolo-datasets-ko_fig/carparts-seg.png" width="204" alt="Carparts-seg"> | Carparts-seg | 3,833     | 142 MB | 22      | Detection, Segmentation           | 다중 클래스 검출, Segmentation, 부품 분류, 형상 및 면적 측정                  |
-| 2     | <img src="yolo-datasets-ko_fig/dota-v1.5.png" width="204" alt="DOTA v1.5">       | DOTA v1.5    | 2,806     | 2 GB   | 16      | OBB, Small Object Detection       | 회전 객체 검출, 미세 객체 검출, 고해상도 이미지 처리, 방향 추정               |
-| 3     | <img src="yolo-datasets-ko_fig/gc10-det.png" width="204" alt="GC10-DET">         | GC10-DET     | 2,294     | 314 MB | 10      | Detection                         | 산업용 결함 검출, 결함 유형 분류, Class Imbalance 처리                        |
-| 4     | <img src="yolo-datasets-ko_fig/severstal.png" width="204" alt="Severstal">       | Severstal    | 약 18,000 | 1.7 GB | 4       | Defect Segmentation               | 불규칙 결함 검출, 결함 영역 추출, 결함 면적 정량화                            |
-| 5     | <img src="yolo-datasets-ko_fig/visdrone.png" width="204" alt="VisDrone">         | VisDrone     | 8,629     | 2 GB   | 10      | Detection, Small Object Detection | 밀집 객체 검출, 미세 객체 검출, Occlusion 처리, 동영상 데이터로 Tracking 확장 |
+| #     | Thumbnail                                                                        | Dataset      | Images    | Size   | Classes | YOLO Tasks                        |
+| :---: | :------------------------------------------------------------------------------: | :----------: | :-------: | :----: | :-----: | :-------------------------------: |
+| 1     | <img src="yolo-datasets-ko_fig/carparts-seg.png" width="204" alt="Carparts-seg"> | Carparts-seg | 3,833     | 142 MB | 22      | Detection, Segmentation           |
+| 2     | <img src="yolo-datasets-ko_fig/dota-v1.5.png" width="204" alt="DOTA v1.5">       | DOTA v1.5    | 2,806     | 2 GB   | 16      | OBB, Small Object Detection       |
+| 3     | <img src="yolo-datasets-ko_fig/gc10-det.png" width="204" alt="GC10-DET">         | GC10-DET     | 2,294     | 314 MB | 10      | Detection                         |
+| 4     | <img src="yolo-datasets-ko_fig/severstal.png" width="204" alt="Severstal">       | Severstal    | 약 18,000 | 1.7 GB | 4       | Defect Segmentation               |
+| 5     | <img src="yolo-datasets-ko_fig/visdrone.png" width="204" alt="VisDrone">         | VisDrone     | 8,629     | 2 GB   | 10      | Detection, Small Object Detection |
 
 ## 4. Recommended Course Composition
 
