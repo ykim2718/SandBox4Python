@@ -1,5 +1,5 @@
 # Param # of Keras Layers
-Version 0 | Created: 2026-12-12 | Updated: 2026-12-12 15:03 CST
+Version 1 | Created: 2026-12-12 | Updated: 2026-12-12 15:44 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -208,6 +208,16 @@ Flatten 은 값의 배열 모양만 바꾸고, MaxPooling2D 는 영역마다 최
 \hspace{19em} (11)
 ```
 
+식 (5) 의 두 항을 `lenet5_cifar10` 의 `conv2d_8` 로 그리면 아래 Fig 1 이다.
+
+<img src="param-count-ko_fig/fig1_conv2d.png" width="800" style="max-width: 100%;" alt="Fig 1">
+
+Fig 1. Param # of Conv2D, `conv2d_8` of `lenet5_cifar10`
+
+- 파란 칸 하나가 kernel 의 weight 하나이다. Filter 하나는 5 × 5 칸이 입력 channel 마다 한 장씩 3 장이므로 75 칸이고, filter 6 개는 450 칸이다.
+- 주황 칸 하나가 bias 하나이다. Filter 마다 하나씩 있으므로 6 칸이고, 모두 더하면 456 이다.
+- `use_bias=False` 이면 주황 칸이 없으므로, 파란 칸의 수가 Param # 이다.
+
 Table 3. Conv2D rows with bias
 
 | #     | Notebook | Model            | Layer       | $k$   | $c_{in}$ | $c_{out}$ | Param #   |
@@ -269,6 +279,16 @@ n_{in} = 3 \times 3 \times 32 = 288
 \hspace{19em} (14)
 ```
 
+식 (14) 의 두 항을 그리면 아래 Fig 2 이다.
+
+<img src="param-count-ko_fig/fig2_dense.svg" width="800" style="max-width: 100%;" alt="Fig 2">
+
+Fig 2. Param # of Dense, `dense_3` of `small_cnn`
+
+- 왼쪽에서 파란 선 하나가 weight 하나이다. 입력값 288 개가 unit 10 개와 모두 이어지므로 선은 2,880 개이며, 그림에는 입력값 5 개만 그렸다.
+- 왼쪽에서 주황 칸 하나가 bias 하나이다. Unit 마다 하나씩 있으므로 10 칸이다.
+- 오른쪽은 같은 weight 를 배열로 그린 것이다. Kernel 은 288 행 10 열이고 bias 는 10 칸이므로, 모두 더하면 2,890 이다.
+
 Table 5. Dense rows
 
 | #     | Notebook | Model            | Layer     | $n_{in}$ | $n_{out}$ | Param #    |
@@ -297,6 +317,16 @@ Table 5. Dense rows
 4 \times 64 = 256
 \hspace{19em} (15)
 ```
+
+식 (15) 의 네 배열을 그리면 아래 Fig 3 이다.
+
+<img src="param-count-ko_fig/fig3_batchnorm.svg" width="800" style="max-width: 100%;" alt="Fig 3">
+
+Fig 3. Param # of BatchNormalization, `batch_normalization` of `batchnorm`
+
+- 칸 하나가 channel 하나의 값이다. 배열마다 64 칸이고 배열이 4 개이므로 256 칸이며, 그림에는 배열마다 7 칸만 그렸다.
+- 파란 두 배열 $\gamma$ 와 $\beta$ 의 128 칸은 Trainable params 에 든다.
+- 회색 두 배열 moving mean 과 moving variance 의 128 칸은 Non-trainable params 에 든다.
 
 Table 6. BatchNormalization rows
 
